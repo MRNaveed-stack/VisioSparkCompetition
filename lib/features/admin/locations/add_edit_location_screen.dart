@@ -76,6 +76,20 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
   Future<void> _captureLiveGps() async {
     setState(() => _isFetchingGps = true);
     try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        setState(() => _isFetchingGps = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Device Location (GPS) is turned off in Android settings.',
+            ),
+            backgroundColor: Colors.orange,
+          ),
+        );
+        return;
+      }
+
       LocationPermission permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
@@ -86,7 +100,7 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text(
-              'Location permission denied. Using campus coordinates.',
+              'Location permission denied. Please grant location access.',
             ),
             backgroundColor: Colors.orange,
           ),
@@ -95,13 +109,16 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
         return;
       }
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 6),
+      Position? position = await Geolocator.getLastKnownPosition();
+      position ??= await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 10),
+        ),
       );
 
       setState(() {
-        _latController.text = position.latitude.toStringAsFixed(6);
+        _latController.text = position!.latitude.toStringAsFixed(6);
         _lngController.text = position.longitude.toStringAsFixed(6);
         _isFetchingGps = false;
       });

@@ -35,6 +35,15 @@ class _StartingPointDialogState extends State<StartingPointDialog> {
   void _useLiveGps() async {
     setState(() => _isAcquiringGps = true);
     try {
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        setState(() => _isAcquiringGps = false);
+        _showGpsFallbackAlert(
+          'Device GPS is turned off. Please turn on Location from your settings.',
+        );
+        return;
+      }
+
       LocationPermission permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
@@ -44,14 +53,18 @@ class _StartingPointDialogState extends State<StartingPointDialog> {
           permission == LocationPermission.deniedForever) {
         setState(() => _isAcquiringGps = false);
         _showGpsFallbackAlert(
-          'Location permission was denied. Please select a simulated campus entrance.',
+          'Location permission was denied. Please grant permission or select a simulated point.',
         );
         return;
       }
 
-      final position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-        timeLimit: const Duration(seconds: 5),
+      // Try quick position or last known position first to prevent timeout failure
+      Position? position = await Geolocator.getLastKnownPosition();
+      position ??= await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.medium,
+          timeLimit: Duration(seconds: 10),
+        ),
       );
 
       final livePoint = WaypointModel(
