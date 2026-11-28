@@ -214,9 +214,15 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
       ),
       body: sectionsAsync.when(
         data: (sections) {
-          if (_selectedSectionId == null && sections.isNotEmpty) {
-            _selectedSectionId = sections.first.id;
-            _selectedSectionName = sections.first.name;
+          // Ensure selected section exists in current list to prevent Flutter DropdownButton assertion error
+          final hasMatchingSection = sections.any(
+            (s) => s.id == _selectedSectionId,
+          );
+          if (!hasMatchingSection) {
+            _selectedSectionId = sections.isNotEmpty ? sections.first.id : null;
+            _selectedSectionName = sections.isNotEmpty
+                ? sections.first.name
+                : null;
           }
 
           return SingleChildScrollView(

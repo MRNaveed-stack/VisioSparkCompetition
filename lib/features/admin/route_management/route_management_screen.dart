@@ -203,7 +203,11 @@ class _RouteManagementScreenState extends ConsumerState<RouteManagementScreen> {
                 child: Column(
                   children: [
                     DropdownButtonFormField<LocationModel>(
-                      value: _selectedLocation,
+                      value: locations.any((l) => l.id == _selectedLocation?.id)
+                          ? locations.firstWhere(
+                              (l) => l.id == _selectedLocation?.id,
+                            )
+                          : null,
                       isExpanded: true,
                       decoration: const InputDecoration(
                         labelText: 'Select Destination Location to Map Route',

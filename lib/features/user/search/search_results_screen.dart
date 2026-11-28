@@ -33,31 +33,60 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
     final currentQuery = ref.watch(searchQueryProvider);
 
     return Scaffold(
+      backgroundColor: AppTheme.canvasBg,
       appBar: AppBar(
-        title: TextField(
-          controller: _searchController,
-          autofocus: true,
-          style: const TextStyle(color: Colors.white, fontSize: 16),
-          cursorColor: Colors.white,
-          decoration: InputDecoration(
-            hintText: 'Search room, teacher, lab, floor...',
-            hintStyle: const TextStyle(color: Colors.white60),
-            border: InputBorder.none,
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            suffixIcon: _searchController.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear, color: Colors.white),
-                    onPressed: () {
-                      _searchController.clear();
-                      ref.read(searchQueryProvider.notifier).state = '';
-                    },
-                  )
-                : null,
+        backgroundColor: Colors.white,
+        elevation: 0,
+        titleSpacing: 0,
+        iconTheme: const IconThemeData(color: AppTheme.primaryText),
+        title: Padding(
+          padding: const EdgeInsets.only(right: 16.0),
+          child: Container(
+            height: 44,
+            decoration: BoxDecoration(
+              color: AppTheme.canvasBg,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppTheme.dividerBorder),
+            ),
+            child: TextField(
+              controller: _searchController,
+              autofocus: true,
+              style: const TextStyle(color: AppTheme.primaryText, fontSize: 14),
+              cursorColor: AppTheme.primaryAccent,
+              decoration: InputDecoration(
+                hintText: 'Search room, teacher, lab, floor...',
+                hintStyle: const TextStyle(
+                  color: AppTheme.secondaryText,
+                  fontSize: 13,
+                ),
+                prefixIcon: const Icon(
+                  Icons.search_rounded,
+                  color: AppTheme.primaryAccent,
+                  size: 20,
+                ),
+                suffixIcon: _searchController.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(
+                          Icons.clear_rounded,
+                          color: AppTheme.secondaryText,
+                          size: 18,
+                        ),
+                        onPressed: () {
+                          _searchController.clear();
+                          ref.read(searchQueryProvider.notifier).state = '';
+                        },
+                      )
+                    : null,
+                contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+              ),
+              onChanged: (val) {
+                ref.read(searchQueryProvider.notifier).state = val;
+              },
+            ),
           ),
-          onChanged: (val) {
-            ref.read(searchQueryProvider.notifier).state = val;
-          },
         ),
       ),
       body: currentQuery.trim().isEmpty
@@ -65,20 +94,35 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.search, size: 64, color: Colors.grey.shade400),
-                  const SizedBox(height: 12),
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: AppTheme.softIconBg,
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.search_rounded,
+                      size: 36,
+                      color: AppTheme.primaryAccent,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
                   const Text(
                     'Search Campus Directory',
                     style: TextStyle(
-                      fontSize: 16,
+                      fontSize: 17,
                       fontWeight: FontWeight.bold,
-                      color: Colors.grey,
+                      color: AppTheme.primaryText,
                     ),
                   ),
                   const SizedBox(height: 6),
                   const Text(
                     'Type e.g. "CS-101", "AI Lab", "Library", "Dr. Tariq"',
-                    style: TextStyle(fontSize: 13, color: Colors.grey),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: AppTheme.secondaryText,
+                    ),
                   ),
                 ],
               ),
@@ -90,24 +134,36 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Icon(Icons.search_off, size: 64, color: Colors.amber),
+                    Container(
+                      width: 64,
+                      height: 64,
+                      decoration: BoxDecoration(
+                        color: Colors.amber.shade50,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.search_off_rounded,
+                        size: 32,
+                        color: Colors.amber.shade800,
+                      ),
+                    ),
                     const SizedBox(height: 16),
-                    // Exact SRS wording for empty search state:
                     const Text(
                       'No rooms, teachers, or facilities matched your search.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
+                        color: AppTheme.primaryText,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    Text(
-                      'Try searching with a different room code, professor name, or section.',
+                    const Text(
+                      'Try searching with another room code, faculty member, or section.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: AppTheme.secondaryText,
                       ),
                     ),
                   ],
@@ -115,46 +171,64 @@ class _SearchResultsScreenState extends ConsumerState<SearchResultsScreen> {
               ),
             )
           : ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               itemCount: searchResults.length,
               itemBuilder: (context, index) {
                 final loc = searchResults[index];
                 return Card(
-                  margin: const EdgeInsets.symmetric(vertical: 6),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                  margin: const EdgeInsets.only(bottom: 10),
                   child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: AppTheme.accentBlue.withOpacity(0.1),
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppTheme.softIconBg,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
                       child: const Icon(
-                        Icons.place,
-                        color: AppTheme.accentBlue,
+                        Icons.place_rounded,
+                        color: AppTheme.primaryAccent,
+                        size: 20,
                       ),
                     ),
                     title: Text(
                       loc.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                        color: AppTheme.primaryText,
+                      ),
                     ),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        const SizedBox(height: 2),
                         Text(
                           '${loc.sectionName} • ${loc.buildingFloor}',
-                          style: const TextStyle(fontSize: 12),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppTheme.secondaryText,
+                          ),
                         ),
                         if (loc.teacherName != null &&
-                            loc.teacherName!.isNotEmpty)
+                            loc.teacherName!.isNotEmpty) ...[
+                          const SizedBox(height: 2),
                           Text(
                             'In-charge: ${loc.teacherName}',
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 11,
-                              color: Colors.teal.shade700,
+                              color: Color(0xFF0D9488),
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
+                        ],
                       ],
                     ),
-                    trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 14,
+                      color: AppTheme.secondaryText,
+                    ),
                     onTap: () {
                       Navigator.push(
                         context,

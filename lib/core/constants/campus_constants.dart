@@ -73,12 +73,33 @@ class CampusConstants {
       latitude: 33.78470,
       longitude: 72.82295,
       teacherName: 'Dr. Tariq Mahmood (HOD CS)',
-      searchKeywords: ['cs101', 'lecture hall', 'computer science', 'first floor'],
+      searchKeywords: [
+        'cs101',
+        'lecture hall',
+        'computer science',
+        'first floor',
+      ],
       routeWaypoints: [
-        WaypointModel(lat: 33.78400, lng: 72.82230, label: 'Main Boulevard Walkway'),
-        WaypointModel(lat: 33.78435, lng: 72.82265, label: 'CS Block West Entry'),
-        WaypointModel(lat: 33.78460, lng: 72.82285, label: 'Ground Floor Corridor'),
-        WaypointModel(lat: 33.78470, lng: 72.82295, label: 'Staircase to CS-101'),
+        WaypointModel(
+          lat: 33.78400,
+          lng: 72.82230,
+          label: 'Main Boulevard Walkway',
+        ),
+        WaypointModel(
+          lat: 33.78435,
+          lng: 72.82265,
+          label: 'CS Block West Entry',
+        ),
+        WaypointModel(
+          lat: 33.78460,
+          lng: 72.82285,
+          label: 'Ground Floor Corridor',
+        ),
+        WaypointModel(
+          lat: 33.78470,
+          lng: 72.82295,
+          label: 'Staircase to CS-101',
+        ),
       ],
       directionSteps: [
         'Start at Campus Gate and proceed north along the central avenue.',
@@ -98,11 +119,24 @@ class CampusConstants {
       latitude: 33.78485,
       longitude: 72.82320,
       teacherName: 'Engr. Sarah Khan',
-      searchKeywords: ['cs204', 'second floor', 'software engineering', 'theory'],
+      searchKeywords: [
+        'cs204',
+        'second floor',
+        'software engineering',
+        'theory',
+      ],
       routeWaypoints: [
         WaypointModel(lat: 33.78400, lng: 72.82230, label: 'Central Walkway'),
-        WaypointModel(lat: 33.78440, lng: 72.82270, label: 'CS Block North Stairs'),
-        WaypointModel(lat: 33.78475, lng: 72.82300, label: '2nd Floor Hallway Junction'),
+        WaypointModel(
+          lat: 33.78440,
+          lng: 72.82270,
+          label: 'CS Block North Stairs',
+        ),
+        WaypointModel(
+          lat: 33.78475,
+          lng: 72.82300,
+          label: '2nd Floor Hallway Junction',
+        ),
         WaypointModel(lat: 33.78485, lng: 72.82320, label: 'Room 204 Entrance'),
       ],
       directionSteps: [
@@ -120,16 +154,34 @@ class CampusConstants {
       sectionName: 'Laboratories',
       name: 'AI & Robotics Lab',
       buildingFloor: 'Engineering Complex — Ground Floor',
-      roomDescription: 'Artificial Intelligence, Deep Learning & Robotics Research Center',
+      roomDescription:
+          'Artificial Intelligence, Deep Learning & Robotics Research Center',
       latitude: 33.78510,
       longitude: 72.82350,
       teacherName: 'Dr. Muhammad Usman (AI Lead)',
-      searchKeywords: ['ai lab', 'robotics', 'machine learning', 'gpu workstation'],
+      searchKeywords: [
+        'ai lab',
+        'robotics',
+        'machine learning',
+        'gpu workstation',
+      ],
       routeWaypoints: [
-        WaypointModel(lat: 33.78410, lng: 72.82240, label: 'Central Plaza Fountain'),
-        WaypointModel(lat: 33.78460, lng: 72.82290, label: 'Engineering Block Arch'),
+        WaypointModel(
+          lat: 33.78410,
+          lng: 72.82240,
+          label: 'Central Plaza Fountain',
+        ),
+        WaypointModel(
+          lat: 33.78460,
+          lng: 72.82290,
+          label: 'Engineering Block Arch',
+        ),
         WaypointModel(lat: 33.78495, lng: 72.82330, label: 'Tech Lab Corridor'),
-        WaypointModel(lat: 33.78510, lng: 72.82350, label: 'AI Lab Biometric Door'),
+        WaypointModel(
+          lat: 33.78510,
+          lng: 72.82350,
+          label: 'AI Lab Biometric Door',
+        ),
       ],
       directionSteps: [
         'Walk through the central lawn towards the Engineering Complex.',
@@ -144,15 +196,29 @@ class CampusConstants {
       sectionName: 'Laboratories',
       name: 'Software Engineering Lab',
       buildingFloor: 'CS Block — Ground Floor (G-08)',
-      roomDescription: 'Equipped with 60 High-Performance Workstations for Development & Testing',
+      roomDescription:
+          'Equipped with 60 High-Performance Workstations for Development & Testing',
       latitude: 33.78475,
       longitude: 72.82270,
       teacherName: 'Prof. Asim Farooq',
-      searchKeywords: ['se lab', 'software engineering', 'computer lab', 'programming lab'],
+      searchKeywords: [
+        'se lab',
+        'software engineering',
+        'computer lab',
+        'programming lab',
+      ],
       routeWaypoints: [
         WaypointModel(lat: 33.78400, lng: 72.82230, label: 'Main Walkway'),
-        WaypointModel(lat: 33.78435, lng: 72.82260, label: 'CS Block West Foyer'),
-        WaypointModel(lat: 33.78475, lng: 72.82270, label: 'Lab G-08 Glass Entrance'),
+        WaypointModel(
+          lat: 33.78435,
+          lng: 72.82260,
+          label: 'CS Block West Foyer',
+        ),
+        WaypointModel(
+          lat: 33.78475,
+          lng: 72.82270,
+          label: 'Lab G-08 Glass Entrance',
+        ),
       ],
       directionSteps: [
         'Proceed into CS Block ground floor.',
@@ -278,7 +344,8 @@ class CampusConstants {
       sectionName: 'Academic Departments',
       name: 'Department of Computer Science',
       buildingFloor: 'CS Block — Ground Floor',
-      roomDescription: 'Faculty offices, student coordination desk, and chairperson secretariat',
+      roomDescription:
+          'Faculty offices, student coordination desk, and chairperson secretariat',
       latitude: 33.78460,
       longitude: 72.82280,
       teacherName: 'Dr. Tariq Mahmood (HOD)',
@@ -286,7 +353,11 @@ class CampusConstants {
       routeWaypoints: [
         WaypointModel(lat: 33.78400, lng: 72.82230, label: 'Main Boulevard'),
         WaypointModel(lat: 33.78440, lng: 72.82265, label: 'CS Block Foyer'),
-        WaypointModel(lat: 33.78460, lng: 72.82280, label: 'HOD Office Reception'),
+        WaypointModel(
+          lat: 33.78460,
+          lng: 72.82280,
+          label: 'HOD Office Reception',
+        ),
       ],
       directionSteps: [
         'Enter CS Block through main entrance.',
@@ -299,7 +370,8 @@ class CampusConstants {
       sectionName: 'Academic Departments',
       name: 'Department of Electrical Engineering',
       buildingFloor: 'EE Block — 1st Floor',
-      roomDescription: 'Faculty offices, telecommunication & power engineering division',
+      roomDescription:
+          'Faculty offices, telecommunication & power engineering division',
       latitude: 33.78520,
       longitude: 72.82310,
       teacherName: 'Dr. Faisal Riaz',
@@ -307,7 +379,11 @@ class CampusConstants {
       routeWaypoints: [
         WaypointModel(lat: 33.78410, lng: 72.82250, label: 'Central Walkway'),
         WaypointModel(lat: 33.78480, lng: 72.82290, label: 'EE Block Foyer'),
-        WaypointModel(lat: 33.78520, lng: 72.82310, label: 'EE Department Office'),
+        WaypointModel(
+          lat: 33.78520,
+          lng: 72.82310,
+          label: 'EE Department Office',
+        ),
       ],
       directionSteps: [
         'Walk towards the Engineering quadrangle.',
@@ -328,9 +404,17 @@ class CampusConstants {
       teacherName: 'Director Office Secretariat',
       searchKeywords: ['director', 'executive', 'admin', 'principal'],
       routeWaypoints: [
-        WaypointModel(lat: 33.78390, lng: 72.82220, label: 'Main Gate Boulevard'),
+        WaypointModel(
+          lat: 33.78390,
+          lng: 72.82220,
+          label: 'Main Gate Boulevard',
+        ),
         WaypointModel(lat: 33.78420, lng: 72.82260, label: 'Admin Block Porch'),
-        WaypointModel(lat: 33.78430, lng: 72.82265, label: 'Executive Wing Stairs'),
+        WaypointModel(
+          lat: 33.78430,
+          lng: 72.82265,
+          label: 'Executive Wing Stairs',
+        ),
       ],
       directionSteps: [
         'Enter the iconic Admin Block directly opposite the campus main lawn.',
@@ -344,14 +428,19 @@ class CampusConstants {
       sectionName: 'Administration & Services',
       name: 'Admissions & Student Affairs Office',
       buildingFloor: 'Admin Block — Ground Floor',
-      roomDescription: 'Fee collection, admissions facilitation, student records and verification',
+      roomDescription:
+          'Fee collection, admissions facilitation, student records and verification',
       latitude: 33.78415,
       longitude: 72.82255,
       teacherName: 'Student Affairs In-charge',
       searchKeywords: ['admissions', 'fee', 'student affairs', 'registrar'],
       routeWaypoints: [
         WaypointModel(lat: 33.78390, lng: 72.82220, label: 'Main Entrance'),
-        WaypointModel(lat: 33.78415, lng: 72.82255, label: 'Student Affairs Windows'),
+        WaypointModel(
+          lat: 33.78415,
+          lng: 72.82255,
+          label: 'Student Affairs Windows',
+        ),
       ],
       directionSteps: [
         'From Main Gate, walk directly to Admin Block ground floor right entrance.',
@@ -365,16 +454,39 @@ class CampusConstants {
       sectionName: 'Campus Facilities',
       name: 'Central Campus Library',
       buildingFloor: 'Library Building — 2 Levels',
-      roomDescription: 'Digital catalog, quiet study carrels, journal section & book issuance',
+      roomDescription:
+          'Digital catalog, quiet study carrels, journal section & book issuance',
       latitude: 33.78530,
       longitude: 72.82220,
       teacherName: 'Chief Librarian Office',
-      searchKeywords: ['library', 'books', 'quiet study', 'digital library', 'issuance'],
+      searchKeywords: [
+        'library',
+        'books',
+        'quiet study',
+        'digital library',
+        'issuance',
+      ],
       routeWaypoints: [
-        WaypointModel(lat: 33.78410, lng: 72.82220, label: 'West Campus Avenue'),
-        WaypointModel(lat: 33.78470, lng: 72.82215, label: 'Library Green Lawn'),
-        WaypointModel(lat: 33.78510, lng: 72.82218, label: 'Library Outer Ramp'),
-        WaypointModel(lat: 33.78530, lng: 72.82220, label: 'Library Turnstiles'),
+        WaypointModel(
+          lat: 33.78410,
+          lng: 72.82220,
+          label: 'West Campus Avenue',
+        ),
+        WaypointModel(
+          lat: 33.78470,
+          lng: 72.82215,
+          label: 'Library Green Lawn',
+        ),
+        WaypointModel(
+          lat: 33.78510,
+          lng: 72.82218,
+          label: 'Library Outer Ramp',
+        ),
+        WaypointModel(
+          lat: 33.78530,
+          lng: 72.82220,
+          label: 'Library Turnstiles',
+        ),
       ],
       directionSteps: [
         'Walk west towards the peaceful academic quadrangle.',
@@ -388,15 +500,30 @@ class CampusConstants {
       sectionName: 'Campus Facilities',
       name: 'Main Auditorium & Convention Hall',
       buildingFloor: 'Convention Complex — Ground Floor',
-      roomDescription: '1000-seat amphitheater for VisioSpark events, conferences & seminars',
+      roomDescription:
+          '1000-seat amphitheater for VisioSpark events, conferences & seminars',
       latitude: 33.78390,
       longitude: 72.82360,
       teacherName: 'Events & Protocol Directorate',
-      searchKeywords: ['auditorium', 'visiospark', 'event hall', 'seminar', 'conference'],
+      searchKeywords: [
+        'auditorium',
+        'visiospark',
+        'event hall',
+        'seminar',
+        'conference',
+      ],
       routeWaypoints: [
         WaypointModel(lat: 33.78390, lng: 72.82250, label: 'East Boulevard'),
-        WaypointModel(lat: 33.78390, lng: 72.82310, label: 'Auditorium Plaza Stairs'),
-        WaypointModel(lat: 33.78390, lng: 72.82360, label: 'Grand Lobby Entrance'),
+        WaypointModel(
+          lat: 33.78390,
+          lng: 72.82310,
+          label: 'Auditorium Plaza Stairs',
+        ),
+        WaypointModel(
+          lat: 33.78390,
+          lng: 72.82360,
+          label: 'Grand Lobby Entrance',
+        ),
       ],
       directionSteps: [
         'From the main gate, take the wide east pathway along the auditorium gardens.',
@@ -462,7 +589,8 @@ class CampusConstants {
       sectionName: 'Cafeteria & Sports Complex',
       name: 'Central Student Cafeteria',
       buildingFloor: 'Student Amenities Center — Ground Floor',
-      roomDescription: 'Dining hall, tea bar, student seating plaza, and tuck shop',
+      roomDescription:
+          'Dining hall, tea bar, student seating plaza, and tuck shop',
       latitude: 33.78490,
       longitude: 72.82190,
       teacherName: 'Student Cafeteria Management',
@@ -470,7 +598,11 @@ class CampusConstants {
       routeWaypoints: [
         WaypointModel(lat: 33.78410, lng: 72.82220, label: 'West Pathway'),
         WaypointModel(lat: 33.78460, lng: 72.82200, label: 'Amenities Court'),
-        WaypointModel(lat: 33.78490, lng: 72.82190, label: 'Cafeteria Main Entrance'),
+        WaypointModel(
+          lat: 33.78490,
+          lng: 72.82190,
+          label: 'Cafeteria Main Entrance',
+        ),
       ],
       directionSteps: [
         'Head towards the west campus court behind the library lawn.',
@@ -483,7 +615,8 @@ class CampusConstants {
       sectionName: 'Cafeteria & Sports Complex',
       name: 'Sports Complex & Cricket Ground',
       buildingFloor: 'Outdoor Campus Pavilion',
-      roomDescription: 'Cricket field, basketball court, gymnasium and athletics track',
+      roomDescription:
+          'Cricket field, basketball court, gymnasium and athletics track',
       latitude: 33.78560,
       longitude: 72.82380,
       teacherName: 'Directorate of Physical Education',
