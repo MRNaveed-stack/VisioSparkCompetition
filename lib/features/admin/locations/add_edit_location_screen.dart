@@ -109,26 +109,47 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
         return;
       }
 
-      Position? position = await Geolocator.getLastKnownPosition();
-      position ??= await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.medium,
-          timeLimit: Duration(seconds: 10),
-        ),
-      );
+      Position? position;
+      try {
+        position = await Geolocator.getLastKnownPosition();
+      } catch (_) {}
 
-      setState(() {
-        _latController.text = position!.latitude.toStringAsFixed(6);
-        _lngController.text = position.longitude.toStringAsFixed(6);
-        _isFetchingGps = false;
-      });
+      try {
+        position ??= await Geolocator.getCurrentPosition(
+          locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.low,
+            timeLimit: Duration(seconds: 4),
+          ),
+        );
+      } catch (_) {}
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Current GPS coordinates captured!'),
-          backgroundColor: Colors.green,
-        ),
-      );
+      if (position != null) {
+        setState(() {
+          _latController.text = position!.latitude.toStringAsFixed(6);
+          _lngController.text = position.longitude.toStringAsFixed(6);
+          _isFetchingGps = false;
+        });
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Current GPS coordinates captured!'),
+            backgroundColor: Colors.green,
+          ),
+        );
+      } else {
+        // Fallback to campus coordinate
+        setState(() {
+          _latController.text = CampusConstants.comsatsWahLat.toString();
+          _lngController.text = CampusConstants.comsatsWahLng.toString();
+          _isFetchingGps = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('GPS lock timed out indoors. Applied COMSATS Wah campus coordinates.'),
+            backgroundColor: Colors.blueGrey,
+          ),
+        );
+      }
     } catch (e) {
       // Fallback for emulator / mock testing
       setState(() {
