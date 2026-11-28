@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart';
 import '../../../core/services/app_providers.dart';
 import '../../../models/location_model.dart';
 import '../../../models/section_model.dart';
 import '../../../core/constants/campus_constants.dart';
+import 'map_coordinate_picker_screen.dart';
 
 class AddEditLocationScreen extends ConsumerStatefulWidget {
   final LocationModel? locationToEdit;
@@ -71,6 +73,41 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
     _teacherController.dispose();
     _keywordsController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickOnMap() async {
+    final double initialLat =
+        double.tryParse(_latController.text.trim()) ??
+        CampusConstants.comsatsWahLat;
+    final double initialLng =
+        double.tryParse(_lngController.text.trim()) ??
+        CampusConstants.comsatsWahLng;
+
+    final LatLng? picked = await Navigator.push<LatLng>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => MapCoordinatePickerScreen(
+          initialLat: initialLat,
+          initialLng: initialLng,
+          title: 'Pin Location on Map',
+        ),
+      ),
+    );
+
+    if (picked != null) {
+      setState(() {
+        _latController.text = picked.latitude.toStringAsFixed(6);
+        _lngController.text = picked.longitude.toStringAsFixed(6);
+      });
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Pin coordinates applied to location!'),
+            backgroundColor: Colors.teal,
+          ),
+        );
+      }
+    }
   }
 
   Future<void> _captureLiveGps() async {
@@ -360,8 +397,11 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.spaceBetween,
+                          crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
                             const Text(
                               'Geographical Coordinates *',
@@ -370,28 +410,46 @@ class _AddEditLocationScreenState extends ConsumerState<AddEditLocationScreen> {
                                 fontSize: 13,
                               ),
                             ),
-                            ElevatedButton.icon(
-                              style: ElevatedButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                OutlinedButton.icon(
+                                  style: OutlinedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
+                                    textStyle: const TextStyle(fontSize: 12),
+                                  ),
+                                  onPressed: _pickOnMap,
+                                  icon: const Icon(Icons.map_outlined, size: 14),
+                                  label: const Text('View on Map'),
                                 ),
-                                textStyle: const TextStyle(fontSize: 12),
-                              ),
-                              onPressed: _isFetchingGps
-                                  ? null
-                                  : _captureLiveGps,
-                              icon: _isFetchingGps
-                                  ? const SizedBox(
-                                      width: 14,
-                                      height: 14,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        color: Colors.white,
-                                      ),
-                                    )
-                                  : const Icon(Icons.my_location, size: 14),
-                              label: const Text('Capture Live GPS'),
+                                const SizedBox(width: 8),
+                                ElevatedButton.icon(
+                                  style: ElevatedButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 6,
+                                    ),
+                                    textStyle: const TextStyle(fontSize: 12),
+                                  ),
+                                  onPressed: _isFetchingGps
+                                      ? null
+                                      : _captureLiveGps,
+                                  icon: _isFetchingGps
+                                      ? const SizedBox(
+                                          width: 14,
+                                          height: 14,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: Colors.white,
+                                          ),
+                                        )
+                                      : const Icon(Icons.my_location, size: 14),
+                                  label: const Text('Capture Live GPS'),
+                                ),
+                              ],
                             ),
                           ],
                         ),

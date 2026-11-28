@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:latlong2/latlong.dart';
 import '../../../core/services/app_providers.dart';
 import '../../../models/section_model.dart';
 import '../../../app/theme/app_theme.dart';
+import '../../../core/constants/campus_constants.dart';
+import '../locations/map_coordinate_picker_screen.dart';
 
 class SectionManagementScreen extends ConsumerWidget {
   const SectionManagementScreen({super.key});
@@ -130,40 +133,121 @@ class SectionManagementScreen extends ConsumerWidget {
 
   void _showAddSectionDialog(BuildContext context, dynamic repo) {
     final nameController = TextEditingController();
+    LatLng? selectedPoint;
+
     showDialog(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Create New Section'),
-        content: TextField(
-          controller: nameController,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Section Name',
-            hintText: 'e.g. Testing Wing, Academic Blocks',
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel'),
-          ),
-          ElevatedButton(
-            onPressed: () async {
-              final name = nameController.text.trim();
-              if (name.isNotEmpty) {
-                Navigator.pop(ctx);
-                await repo.addSection(name);
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Section "$name" created successfully!'),
-                    backgroundColor: Colors.teal,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: const Text('Create New Section'),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                TextField(
+                  controller: nameController,
+                  autofocus: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Section Name *',
+                    hintText: 'e.g. Testing Wing, Academic Blocks',
                   ),
-                );
-              }
-            },
-            child: const Text('Create'),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.blueGrey.withOpacity(0.06),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.blueGrey.withOpacity(0.18)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Campus Map Location (Optional)',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        selectedPoint != null
+                            ? 'Pinned: ${selectedPoint!.latitude.toStringAsFixed(6)}, ${selectedPoint!.longitude.toStringAsFixed(6)}'
+                            : 'No map pin set yet (uses COMSATS Wah center)',
+                        style: TextStyle(
+                          fontSize: 11,
+                          color: selectedPoint != null
+                              ? AppTheme.accentBlue
+                              : Colors.black54,
+                          fontWeight: selectedPoint != null
+                              ? FontWeight.bold
+                              : FontWeight.normal,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          textStyle: const TextStyle(fontSize: 12),
+                        ),
+                        onPressed: () async {
+                          final LatLng? picked = await Navigator.push<LatLng>(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => MapCoordinatePickerScreen(
+                                initialLat: selectedPoint?.latitude ??
+                                    CampusConstants.comsatsWahLat,
+                                initialLng: selectedPoint?.longitude ??
+                                    CampusConstants.comsatsWahLng,
+                                title: 'Pin Section Center on Map',
+                              ),
+                            ),
+                          );
+                          if (picked != null) {
+                            setDialogState(() {
+                              selectedPoint = picked;
+                            });
+                          }
+                        },
+                        icon: const Icon(Icons.map_outlined, size: 14),
+                        label: const Text('View & Pin on Map'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
-        ],
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final name = nameController.text.trim();
+                if (name.isNotEmpty) {
+                  Navigator.pop(ctx);
+                  await repo.addSection(name);
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Section "$name" created successfully!'),
+                        backgroundColor: Colors.teal,
+                      ),
+                    );
+                  }
+                }
+              },
+              child: const Text('Create'),
+            ),
+          ],
+        ),
       ),
     );
   }
